@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER / BANNER -->
+<header class="header">
+    <h1>🔐 Image Steganography</h1>
+    <p>Securely hide and reveal secret messages inside images</p>
+</header>
+
+<div class="container">
+
+    <!-- ENCODE CARD -->
+    <div class="card">
+        <h2>📥 Encode Message</h2>
+
+        <label>Select Image</label>
+        <input type="file" id="encodeImage" accept="image/*">
+
+        <label>Secret Message</label>
+        <input type="text" id="watermark" placeholder="Enter the secret message">
+
+        <button class="btn primary" onclick="encode()">Hide Message</button>
+
+        <canvas id="canvas"></canvas>
+
+        <button class="btn success" onclick="download()">Download Encoded Image</button>
+    </div>
+
+    <!-- DECODE CARD -->
+    <div class="card">
+        <h2>📤 Decode Message</h2>
+
+        <label>Select Encoded Image</label>
+        <input type="file" id="decodeImage" accept="image/*">
+
+        <button class="btn primary" onclick="decode()">Reveal Message</button>
+
+        <div class="output-box">
+            <p id="result">Hidden message will appear here...</p>
+        </div>
+    </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
